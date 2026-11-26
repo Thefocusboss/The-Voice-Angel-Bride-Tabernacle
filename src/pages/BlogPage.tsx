@@ -19,7 +19,13 @@ import {
   Send,
   Share2,
 } from "lucide-react";
-import { BlogPostItem, getFormattedToday, getFormattedCurrentTime, useSiteData } from "@/lib/siteData";
+import {
+  BlogPostItem,
+  getFormattedToday,
+  getFormattedCurrentTime,
+  sortBlogPostsByMostRecent,
+  useSiteData,
+} from "@/lib/siteData";
 import { toast } from "sonner";
 
 interface BlogComment {
@@ -56,7 +62,7 @@ const BlogPage = () => {
   const navigate = useNavigate();
 
   const resolvedPostId = postId || searchParams.get("id") || "";
-  const posts = blog.items || [];
+  const posts = sortBlogPostsByMostRecent(blog.items || []);
   const activePost = resolvedPostId
     ? posts.find((item) => item.id === resolvedPostId) || null
     : null;

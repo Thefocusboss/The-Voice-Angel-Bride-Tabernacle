@@ -261,7 +261,7 @@ const Admin = () => {
         posts: [...(prev.morningTonic.posts || []), newPost],
       },
     }));
-    toast.success("New Morning Tonic post added! Edit its details below and click 'Save Changes'.");
+    toast.success("New Daily Devotion post added! Edit its details below and click 'Save Changes'.");
     setTimeout(() => {
       document.getElementById(`admin-tonic-post-${newId}`)?.scrollIntoView({
         behavior: "smooth",
@@ -1728,8 +1728,10 @@ const Admin = () => {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle>Morning Tonic Section</CardTitle>
-                  <CardDescription>Edit section headings, podcast cards, and thumbnails.</CardDescription>
+                  <CardTitle>Morning Tonic &amp; Play from Telegram</CardTitle>
+                  <CardDescription>
+                    Manage the unified Morning Tonic section and Play from Telegram audio cards. (Daily Devotion Posts are managed in the Blog tab.)
+                  </CardDescription>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Label htmlFor="mt-visible">Section Visible</Label>
@@ -1746,7 +1748,7 @@ const Admin = () => {
                 </div>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid md:grid-cols-3 gap-4">
                   <div className="space-y-2">
                     <Label>Section Title</Label>
                     <Input
@@ -1771,146 +1773,8 @@ const Admin = () => {
                       }
                     />
                   </div>
-                </div>
-
-                {/* Part 1: Portrait Post Section Editor */}
-                <div className="space-y-4 pt-4 border-t">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <h3 className="font-semibold text-lg">Part 1: Morning Tonic Posts (Portrait)</h3>
-                      <p className="text-xs text-muted-foreground">
-                        Portrait devotion posters displayed without preacher name or listen button.
-                      </p>
-                    </div>
-                    <Button type="button" onClick={addTonicPost} size="sm" className="gap-2 w-full sm:w-auto">
-                      <Plus className="w-4 h-4" />
-                      Add Post
-                    </Button>
-                  </div>
-
-                  <div className="space-y-2 max-w-md">
-                    <Label>Posts Subheading</Label>
-                    <Input
-                      value={draft.morningTonic.postsHeading || ""}
-                      placeholder="Daily Devotion Post"
-                      onChange={(e) =>
-                        setDraft({
-                          ...draft,
-                          morningTonic: { ...draft.morningTonic, postsHeading: e.target.value },
-                        })
-                      }
-                    />
-                  </div>
-
-                  <div className="grid md:grid-cols-3 gap-6">
-                    {(draft.morningTonic.posts || []).map((post, index) => (
-                      <Card
-                        key={post.id || index}
-                        id={`admin-tonic-post-${post.id || index}`}
-                        className="overflow-hidden border"
-                      >
-                        <div className="relative aspect-[4/5] bg-muted">
-                          <img
-                            src={post.image}
-                            alt={post.title || "Morning Tonic Post"}
-                            className="w-full h-full object-cover"
-                          />
-                          <Button
-                            type="button"
-                            variant="destructive"
-                            size="icon"
-                            className="absolute top-2 right-2 h-8 w-8"
-                            onClick={() => removeTonicPost(index)}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
-                        <CardContent className="p-4 space-y-3">
-                          <div className="space-y-1.5">
-                            <Label>Date</Label>
-                            <div className="flex gap-2">
-                              <Input
-                                value={post.date || ""}
-                                placeholder="e.g. November 10, 2026"
-                                onChange={(e) => updateTonicPost(index, { date: e.target.value })}
-                              />
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={() =>
-                                  updateTonicPost(index, { date: getFormattedToday() })
-                                }
-                              >
-                                Today
-                              </Button>
-                            </div>
-                          </div>
-                          <div className="space-y-1.5">
-                            <Label>Post Title (Optional)</Label>
-                            <Input
-                              value={post.title}
-                              onChange={(e) => updateTonicPost(index, { title: e.target.value })}
-                            />
-                          </div>
-                          <div className="space-y-1.5">
-                            <Label>Caption / Description (Optional)</Label>
-                            <Textarea
-                              value={post.description}
-                              onChange={(e) =>
-                                updateTonicPost(index, { description: e.target.value })
-                              }
-                              rows={2}
-                            />
-                          </div>
-                          <div className="space-y-1.5">
-                            <Label>Portrait Image URL or Upload</Label>
-                            <Input
-                              value={post.image}
-                              placeholder="/morning-tonic-post.jpg or https://..."
-                              onChange={(e) => updateTonicPost(index, { image: e.target.value })}
-                            />
-                            <label className="mt-2 inline-flex items-center gap-2 text-xs font-medium text-primary cursor-pointer hover:underline">
-                              <Upload className="w-3.5 h-3.5" />
-                              <span>Upload Portrait Image</span>
-                              <input
-                                type="file"
-                                accept="image/*"
-                                className="hidden"
-                                onChange={(e) => {
-                                  const file = e.target.files?.[0];
-                                  if (file) {
-                                    handleImageUpload(file, (dataUrl) =>
-                                      updateTonicPost(index, { image: dataUrl })
-                                    );
-                                  }
-                                }}
-                              />
-                            </label>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Part 2: Play from Telegram Audio Cards Editor */}
-                <div className="space-y-4 pt-6 border-t">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <h3 className="font-semibold text-lg">Part 2: Play from Telegram Cards</h3>
-                      <p className="text-xs text-muted-foreground">
-                        Audio cards with preacher's name, stream link, Listen Now, and Share buttons.
-                      </p>
-                    </div>
-                    <Button type="button" onClick={addTonicItem} size="sm" className="gap-2 w-full sm:w-auto">
-                      <Plus className="w-4 h-4" />
-                      Add Tonic Card
-                    </Button>
-                  </div>
-
-                  <div className="space-y-2 max-w-md">
-                    <Label>Telegram Section Subheading</Label>
+                  <div className="space-y-2">
+                    <Label>Telegram Label</Label>
                     <Input
                       value={draft.morningTonic.telegramHeading || ""}
                       placeholder="Play from Telegram"
@@ -1921,6 +1785,22 @@ const Admin = () => {
                         })
                       }
                     />
+                  </div>
+                </div>
+
+                {/* Play from Telegram Audio Cards Editor */}
+                <div className="space-y-4 pt-4 border-t">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <h3 className="font-semibold text-lg">Play from Telegram Cards</h3>
+                      <p className="text-xs text-muted-foreground">
+                        Audio cards with preacher's name, stream link, Listen Now, and Share buttons.
+                      </p>
+                    </div>
+                    <Button type="button" onClick={addTonicItem} size="sm" className="gap-2 w-full sm:w-auto">
+                      <Plus className="w-4 h-4" />
+                      Add Tonic Card
+                    </Button>
                   </div>
                 </div>
 
@@ -3278,14 +3158,20 @@ const Admin = () => {
             </Card>
 
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between gap-4">
-                <div>
-                  <CardTitle>Blog Posts</CardTitle>
+              <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <FileText className="w-5 h-5 text-primary" />
+                    <CardTitle>Blog Posts</CardTitle>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground border">
+                      Blog Articles
+                    </span>
+                  </div>
                   <CardDescription>
-                    Add, update, or remove blog posts with thumbnail, date, timestamp, and optional signature override.
+                    Add, update, or remove blog posts with thumbnail, date, timestamp, and optional signature override. Up to 3 most recent posts appear on the landing page; all posts appear on the full Blog page.
                   </CardDescription>
                 </div>
-                <Button onClick={addBlogPost} className="btn-primary gap-1.5">
+                <Button onClick={addBlogPost} className="btn-primary gap-1.5 w-full sm:w-auto">
                   <Plus className="w-4 h-4" />
                   Add Blog Post
                 </Button>
@@ -3453,6 +3339,156 @@ const Admin = () => {
                     </CardContent>
                   </Card>
                 ))}
+              </CardContent>
+            </Card>
+
+            {/* Separate Section: Daily Devotion Post */}
+            <div className="relative py-2">
+              <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                <div className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center">
+                <span className="bg-muted/50 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Separate Section • Daily Devotion Post
+                </span>
+              </div>
+            </div>
+
+            <Card className="border-primary/30 overflow-hidden">
+              <CardHeader className="bg-primary/5 border-b border-primary/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <Sparkles className="w-5 h-5 text-primary" />
+                    <CardTitle>Daily Devotion Post</CardTitle>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/15 text-primary">
+                      Portrait Devotions
+                    </span>
+                  </div>
+                  <CardDescription>
+                    Separate from regular blog articles. Manage portrait Daily Devotion posters displayed in the Blog section on the landing page.
+                  </CardDescription>
+                </div>
+                <Button
+                  type="button"
+                  onClick={addTonicPost}
+                  size="sm"
+                  className="btn-primary gap-1.5 w-full sm:w-auto"
+                >
+                  <Plus className="w-4 h-4" />
+                  Add Devotion Post
+                </Button>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                <div className="space-y-2 max-w-md">
+                  <Label>Daily Devotion Subheading</Label>
+                  <Input
+                    value={draft.morningTonic.postsHeading || ""}
+                    placeholder="Daily Devotion Post"
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        morningTonic: { ...draft.morningTonic, postsHeading: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+
+                {(!draft.morningTonic.posts || draft.morningTonic.posts.length === 0) && (
+                  <p className="text-sm text-muted-foreground text-center py-6 rounded-xl border border-dashed">
+                    No Daily Devotion posts yet. Click "Add Devotion Post" to add a portrait devotion poster.
+                  </p>
+                )}
+
+                <div className="grid md:grid-cols-3 gap-6">
+                  {(draft.morningTonic.posts || []).map((post, index) => (
+                    <Card
+                      key={post.id || index}
+                      id={`admin-tonic-post-${post.id || index}`}
+                      className="overflow-hidden border"
+                    >
+                      <div className="relative aspect-[4/5] bg-muted">
+                        <img
+                          src={post.image}
+                          alt={post.title || "Daily Devotion Post"}
+                          className="w-full h-full object-cover"
+                        />
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="icon"
+                          className="absolute top-2 right-2 h-8 w-8"
+                          onClick={() => removeTonicPost(index)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                      <CardContent className="p-4 space-y-3">
+                        <div className="space-y-1.5">
+                          <Label>Date</Label>
+                          <div className="flex gap-2">
+                            <Input
+                              value={post.date || ""}
+                              placeholder="e.g. November 10, 2026"
+                              onChange={(e) => updateTonicPost(index, { date: e.target.value })}
+                            />
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() =>
+                                updateTonicPost(index, { date: getFormattedToday() })
+                              }
+                            >
+                              Today
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label>Post Title (Optional)</Label>
+                          <Input
+                            value={post.title}
+                            onChange={(e) => updateTonicPost(index, { title: e.target.value })}
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label>Caption / Description (Optional)</Label>
+                          <Textarea
+                            value={post.description}
+                            onChange={(e) =>
+                              updateTonicPost(index, { description: e.target.value })
+                            }
+                            rows={2}
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label>Portrait Image URL or Upload</Label>
+                          <Input
+                            value={post.image}
+                            placeholder="/morning-tonic-post.jpg or https://..."
+                            onChange={(e) => updateTonicPost(index, { image: e.target.value })}
+                          />
+                          <label className="mt-2 inline-flex items-center gap-2 text-xs font-medium text-primary cursor-pointer hover:underline">
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>Upload Portrait Image</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  handleImageUpload(file, (dataUrl) =>
+                                    updateTonicPost(index, { image: dataUrl })
+                                  );
+                                }
+                              }}
+                            />
+                          </label>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </TabsContent>

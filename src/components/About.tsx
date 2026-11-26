@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Book, Star, Globe, Clock, Play, Share2, Calendar } from "lucide-react";
-import { useSiteData, MorningTonicItem, MorningTonicPostItem, TELEGRAM_PAGE_URL } from "@/lib/siteData";
+import { useSiteData, MorningTonicItem, TELEGRAM_PAGE_URL } from "@/lib/siteData";
 import { shareWithThumbnail } from "@/lib/share";
 
 const About = () => {
@@ -27,29 +27,11 @@ const About = () => {
       text: shareText,
       shareType: "tonic",
       itemId: podcast.id,
-      fallbackPath: "/#daily-devotion-post",
+      fallbackPath: "/#play-from-telegram",
       overrideUrl: audioLink,
       imageUrl: podcast.thumbnail,
       fileName: `morning-tonic-${podcast.id}`,
       copySuccessMessage: "Morning Tonic Telegram audio link copied!",
-    });
-  };
-
-  const handleSharePost = (post: MorningTonicPostItem) => {
-    const title = post.title || "Morning Tonic Post — Voice Angel Bride Tabernacle";
-    const datePrefix = post.date ? `[${post.date}] ` : "";
-    const text = post.description
-      ? `${datePrefix}${title}\n${post.description}`
-      : `${datePrefix}${title} - Voice Angel Bride Tabernacle`;
-    return shareWithThumbnail({
-      title,
-      text,
-      shareType: "post",
-      itemId: post.id,
-      fallbackPath: "/#daily-devotion-post",
-      imageUrl: post.image,
-      fileName: `morning-tonic-post-${post.id}`,
-      copySuccessMessage: "Morning Tonic post link copied to clipboard!",
     });
   };
 
@@ -183,76 +165,23 @@ const About = () => {
           </>
         )}
 
-        {/* Morning Tonic Section - Two Parts: Post Section & Play from Telegram */}
+        {/* Morning Tonic & Play from Telegram — Single Unified Section */}
         {morningTonic.visible && (
-          <div id="morning-tonic" className="scroll-mt-20 bg-card rounded-2xl p-4 sm:p-8 shadow-lg space-y-10 sm:space-y-12">
-            <div className="text-center">
-              <h3 className="text-2xl sm:text-3xl font-bold mb-3">{morningTonic.sectionTitle}</h3>
-              <p className="text-muted-foreground">{morningTonic.sectionSubtitle}</p>
-            </div>
-
-            {/* Part 1: Portrait Post Section */}
-            {morningTonic.posts && morningTonic.posts.length > 0 && (
-              <div id="daily-devotion-post" className="scroll-mt-24">
-                <h4 className="text-xl font-bold text-center mb-6">
-                  {morningTonic.postsHeading || "Daily Devotion Post"}
-                </h4>
-                <div
-                  className={
-                    morningTonic.posts.length === 1
-                      ? "max-w-sm mx-auto"
-                      : "grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-                  }
-                >
-                  {morningTonic.posts.map((post, index) => (
-                    <Card
-                      key={post.id || index}
-                      className="card-hover bg-background overflow-hidden"
-                    >
-                      <div className="overflow-hidden">
-                        <img
-                          src={post.image}
-                          alt={post.title || "Morning Tonic Post"}
-                          className="w-full aspect-[4/5] object-cover object-center"
-                        />
-                      </div>
-                      <CardContent className="p-4 sm:p-5 text-center">
-                        {post.date && (
-                          <div className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary mb-2">
-                            <Calendar className="w-3.5 h-3.5" />
-                            <span>{post.date}</span>
-                          </div>
-                        )}
-                        {post.title && (
-                          <h5 className="font-semibold text-base sm:text-lg mb-1">
-                            {post.title}
-                          </h5>
-                        )}
-                        {post.description && (
-                          <p className="text-muted-foreground text-sm mb-4">
-                            {post.description}
-                          </p>
-                        )}
-                        <Button
-                          variant="outline"
-                          className="w-full gap-2"
-                          onClick={() => handleSharePost(post)}
-                        >
-                          <Share2 className="w-4 h-4" />
-                          Share
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  ))}
+          <div id="morning-tonic" className="scroll-mt-20 bg-card rounded-2xl p-4 sm:p-8 shadow-lg">
+            <div id="play-from-telegram" className="scroll-mt-24 space-y-6 sm:space-y-8">
+              <div className="text-center space-y-2">
+                <h3 className="text-2xl sm:text-3xl font-bold">{morningTonic.sectionTitle}</h3>
+                {morningTonic.sectionSubtitle && (
+                  <p className="text-muted-foreground">{morningTonic.sectionSubtitle}</p>
+                )}
+                <div className="pt-1">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold">
+                    <Play className="w-3.5 h-3.5" />
+                    {morningTonic.telegramHeading || "Play from Telegram"}
+                  </span>
                 </div>
               </div>
-            )}
 
-            {/* Part 2: Play from Telegram Audio Cards */}
-            <div id="play-from-telegram" className="scroll-mt-24 pt-4 border-t border-border/60">
-              <h4 className="text-xl font-bold text-center mb-6">
-                {morningTonic.telegramHeading || "Play from Telegram"}
-              </h4>
               <div className="grid md:grid-cols-3 gap-6">
                 {morningTonic.items.map((podcast, index) => (
                   <Card

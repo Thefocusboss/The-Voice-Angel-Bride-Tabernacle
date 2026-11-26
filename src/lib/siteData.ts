@@ -42,6 +42,48 @@ export interface BlogPostItem {
   signature?: string;
 }
 
+const getBlogPostTimestamp = (post: BlogPostItem): number => {
+  const dateStr = (post.date || "").trim();
+  const timeStr = (post.timestamp || "").trim();
+
+  if (dateStr && timeStr) {
+    const combined = Date.parse(`${dateStr} ${timeStr}`);
+    if (!Number.isNaN(combined)) return combined;
+  }
+  if (dateStr) {
+    const dateOnly = Date.parse(dateStr);
+    if (!Number.isNaN(dateOnly)) return dateOnly;
+  }
+  const idMatch = String(post.id || "").match(/(\d{10,})/);
+  if (idMatch) {
+    const parsedIdTime = Number(idMatch[1]);
+    if (!Number.isNaN(parsedIdTime)) return parsedIdTime;
+  }
+  return 0;
+};
+
+const getBlogPostIdTimestamp = (post: BlogPostItem): number => {
+  const idMatch = String(post.id || "").match(/(\d{10,})/);
+  if (!idMatch) return 0;
+  const parsed = Number(idMatch[1]);
+  return Number.isNaN(parsed) ? 0 : parsed;
+};
+
+export const sortBlogPostsByMostRecent = (posts: BlogPostItem[]): BlogPostItem[] =>
+  posts
+    .map((post, index) => ({
+      post,
+      index,
+      primaryTime: getBlogPostTimestamp(post),
+      idTime: getBlogPostIdTimestamp(post),
+    }))
+    .sort((a, b) => {
+      if (b.primaryTime !== a.primaryTime) return b.primaryTime - a.primaryTime;
+      if (b.idTime !== a.idTime) return b.idTime - a.idTime;
+      return a.index - b.index;
+    })
+    .map((entry) => entry.post);
+
 export interface UpcomingEventItem {
   id: string;
   title: string;

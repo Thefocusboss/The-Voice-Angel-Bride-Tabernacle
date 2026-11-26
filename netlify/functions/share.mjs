@@ -51,7 +51,7 @@ export default async (req) => {
       if (post) {
         const datePrefix = post.date ? `${post.date} — ` : "";
         meta = {
-          title: post.title || "Morning Tonic Post — Voice Angel Bride Tabernacle",
+          title: post.title || "Daily Devotion Post — Voice Angel Bride Tabernacle",
           description:
             `${datePrefix}${post.description || "Read, Reflect & Pray with Voice Angel Bride Tabernacle."}`,
           image: post.image || "/morning-tonic-post.jpg",

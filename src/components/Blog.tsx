@@ -2,13 +2,21 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock, Share2, BookOpen, PenTool, ArrowRight } from "lucide-react";
-import { BlogPostItem, useSiteData } from "@/lib/siteData";
+import { Calendar, Clock, Share2, BookOpen, PenTool, ArrowRight, Sparkles } from "lucide-react";
+import {
+  BlogPostItem,
+  MorningTonicPostItem,
+  sortBlogPostsByMostRecent,
+  useSiteData,
+} from "@/lib/siteData";
+import { shareWithThumbnail } from "@/lib/share";
 import BlogShareDialog, { getBlogSignature } from "@/components/BlogShareDialog";
+
+const MAX_LANDING_BLOG_POSTS = 3;
 
 const Blog = () => {
   const { data } = useSiteData();
-  const { blog } = data;
+  const { blog, morningTonic } = data;
   const navigate = useNavigate();
   const [sharePostTarget, setSharePostTarget] = useState<BlogPostItem | null>(null);
 
@@ -22,7 +30,29 @@ const Blog = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const posts = blog.items || [];
+  const handleShareDevotionPost = (post: MorningTonicPostItem) => {
+    const title = post.title || "Daily Devotion Post — Voice Angel Bride Tabernacle";
+    const datePrefix = post.date ? `[${post.date}] ` : "";
+    const text = post.description
+      ? `${datePrefix}${title}\n${post.description}`
+      : `${datePrefix}${title} - Voice Angel Bride Tabernacle`;
+    return shareWithThumbnail({
+      title,
+      text,
+      shareType: "post",
+      itemId: post.id,
+      fallbackPath: "/#daily-devotion-post",
+      imageUrl: post.image,
+      fileName: `daily-devotion-post-${post.id}`,
+      copySuccessMessage: "Daily Devotion post link copied to clipboard!",
+    });
+  };
+
+  const recentPosts = sortBlogPostsByMostRecent(blog.items || []).slice(
+    0,
+    MAX_LANDING_BLOG_POSTS
+  );
+  const devotionPosts = morningTonic.posts || [];
 
   return (
     <section id="blog" className="py-14 sm:py-20 bg-background scroll-mt-16">
@@ -35,8 +65,8 @@ const Blog = () => {
           </p>
         </div>
 
-        {/* Blog Posts Grid */}
-        {posts.length === 0 ? (
+        {/* Blog Posts Grid (Up to 3 most recent) */}
+        {recentPosts.length === 0 ? (
           <Card className="max-w-xl mx-auto text-center p-8">
             <CardContent className="pt-4">
               <BookOpen className="w-10 h-10 text-primary mx-auto mb-3 opacity-70" />
@@ -49,14 +79,14 @@ const Blog = () => {
           <>
             <div
               className={
-                posts.length === 1
+                recentPosts.length === 1
                   ? "max-w-xl mx-auto"
-                  : posts.length === 2
+                  : recentPosts.length === 2
                     ? "grid md:grid-cols-2 gap-6 max-w-4xl mx-auto"
                     : "grid md:grid-cols-2 lg:grid-cols-3 gap-6"
               }
             >
-              {posts.map((post) => {
+              {recentPosts.map((post) => {
                 const signature = getBlogSignature(post, blog.defaultSignature);
                 return (
                   <Card
@@ -151,6 +181,75 @@ const Blog = () => {
               </Button>
             </div>
           </>
+        )}
+
+        {/* Daily Devotion Post — Distinct Subsection inside Blog */}
+        {devotionPosts.length > 0 && (
+          <div
+            id="daily-devotion-post"
+            className="scroll-mt-24 mt-14 sm:mt-16 rounded-2xl bg-muted/50 border border-primary/15 p-5 sm:p-8 lg:p-10"
+          >
+            <div className="text-center mb-8 space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" />
+                Daily Devotion
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-bold font-serif">
+                {morningTonic.postsHeading || "Daily Devotion Post"}
+              </h3>
+            </div>
+
+            <div
+              className={
+                devotionPosts.length === 1
+                  ? "max-w-sm mx-auto"
+                  : devotionPosts.length === 2
+                    ? "grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto"
+                    : "grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              }
+            >
+              {devotionPosts.map((post, index) => (
+                <Card
+                  key={post.id || index}
+                  className="card-hover bg-background overflow-hidden"
+                >
+                  <div className="overflow-hidden">
+                    <img
+                      src={post.image}
+                      alt={post.title || "Daily Devotion Post"}
+                      className="w-full aspect-[4/5] object-cover object-center"
+                    />
+                  </div>
+                  <CardContent className="p-4 sm:p-5 text-center">
+                    {post.date && (
+                      <div className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary mb-2">
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>{post.date}</span>
+                      </div>
+                    )}
+                    {post.title && (
+                      <h4 className="font-semibold text-base sm:text-lg mb-1">
+                        {post.title}
+                      </h4>
+                    )}
+                    {post.description && (
+                      <p className="text-muted-foreground text-sm mb-4">
+                        {post.description}
+                      </p>
+                    )}
+                    <Button
+                      variant="outline"
+                      className="w-full gap-2"
+                      onClick={() => handleShareDevotionPost(post)}
+                    >
+                      <Share2 className="w-4 h-4" />
+                      Share
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
         )}
       </div>
 
