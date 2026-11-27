@@ -189,13 +189,13 @@ const About = () => {
                     className="card-hover bg-background group overflow-hidden"
                   >
                     <div
-                      className="relative cursor-pointer"
+                      className="relative cursor-pointer overflow-hidden"
                       onClick={() => handleListenNow(podcast)}
                     >
                       <img
                         src={podcast.thumbnail}
                         alt={`Morning Tonic - ${podcast.preacher}`}
-                        className="w-full aspect-video object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        className="w-full aspect-[4/5] object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-primary to-primary-glow rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">

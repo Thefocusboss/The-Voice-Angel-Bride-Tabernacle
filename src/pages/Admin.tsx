@@ -1811,7 +1811,7 @@ const Admin = () => {
                       id={`admin-tonic-${item.id || index}`}
                       className="overflow-hidden border"
                     >
-                      <div className="relative h-44 bg-muted">
+                      <div className="relative aspect-[4/5] bg-muted">
                         <img
                           src={item.thumbnail}
                           alt={`Morning Tonic - ${item.preacher}`}

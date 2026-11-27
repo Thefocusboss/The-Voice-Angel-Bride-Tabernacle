@@ -57,7 +57,76 @@ const Blog = () => {
   return (
     <section id="blog" className="py-14 sm:py-20 bg-background scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Daily Devotion Post — Distinct Subsection Above Blog Updates */}
+        {devotionPosts.length > 0 && (
+          <div
+            id="daily-devotion-post"
+            className="scroll-mt-24 mb-14 sm:mb-16 rounded-2xl bg-muted/50 border border-primary/15 p-5 sm:p-8 lg:p-10"
+          >
+            <div className="text-center mb-8 space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" />
+                Daily Devotion
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-bold font-serif">
+                {morningTonic.postsHeading || "Daily Devotion Post"}
+              </h3>
+            </div>
+
+            <div
+              className={
+                devotionPosts.length === 1
+                  ? "max-w-sm mx-auto"
+                  : devotionPosts.length === 2
+                    ? "grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto"
+                    : "grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              }
+            >
+              {devotionPosts.map((post, index) => (
+                <Card
+                  key={post.id || index}
+                  className="card-hover bg-background overflow-hidden"
+                >
+                  <div className="overflow-hidden">
+                    <img
+                      src={post.image}
+                      alt={post.title || "Daily Devotion Post"}
+                      className="w-full aspect-[4/5] object-cover object-center"
+                    />
+                  </div>
+                  <CardContent className="p-4 sm:p-5 text-center">
+                    {post.date && (
+                      <div className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary mb-2">
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>{post.date}</span>
+                      </div>
+                    )}
+                    {post.title && (
+                      <h4 className="font-semibold text-base sm:text-lg mb-1">
+                        {post.title}
+                      </h4>
+                    )}
+                    {post.description && (
+                      <p className="text-muted-foreground text-sm mb-4">
+                        {post.description}
+                      </p>
+                    )}
+                    <Button
+                      variant="outline"
+                      className="w-full gap-2"
+                      onClick={() => handleShareDevotionPost(post)}
+                    >
+                      <Share2 className="w-4 h-4" />
+                      Share
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Blog Updates Section Header */}
         <div className="text-center mb-10 sm:mb-16">
           <h2 className="section-title">{blog.sectionTitle || "Blog & Pastoral Updates"}</h2>
           <p className="text-base sm:text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -181,75 +250,6 @@ const Blog = () => {
               </Button>
             </div>
           </>
-        )}
-
-        {/* Daily Devotion Post — Distinct Subsection inside Blog */}
-        {devotionPosts.length > 0 && (
-          <div
-            id="daily-devotion-post"
-            className="scroll-mt-24 mt-14 sm:mt-16 rounded-2xl bg-muted/50 border border-primary/15 p-5 sm:p-8 lg:p-10"
-          >
-            <div className="text-center mb-8 space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" />
-                Daily Devotion
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold font-serif">
-                {morningTonic.postsHeading || "Daily Devotion Post"}
-              </h3>
-            </div>
-
-            <div
-              className={
-                devotionPosts.length === 1
-                  ? "max-w-sm mx-auto"
-                  : devotionPosts.length === 2
-                    ? "grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto"
-                    : "grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-              }
-            >
-              {devotionPosts.map((post, index) => (
-                <Card
-                  key={post.id || index}
-                  className="card-hover bg-background overflow-hidden"
-                >
-                  <div className="overflow-hidden">
-                    <img
-                      src={post.image}
-                      alt={post.title || "Daily Devotion Post"}
-                      className="w-full aspect-[4/5] object-cover object-center"
-                    />
-                  </div>
-                  <CardContent className="p-4 sm:p-5 text-center">
-                    {post.date && (
-                      <div className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-primary mb-2">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>{post.date}</span>
-                      </div>
-                    )}
-                    {post.title && (
-                      <h4 className="font-semibold text-base sm:text-lg mb-1">
-                        {post.title}
-                      </h4>
-                    )}
-                    {post.description && (
-                      <p className="text-muted-foreground text-sm mb-4">
-                        {post.description}
-                      </p>
-                    )}
-                    <Button
-                      variant="outline"
-                      className="w-full gap-2"
-                      onClick={() => handleShareDevotionPost(post)}
-                    >
-                      <Share2 className="w-4 h-4" />
-                      Share
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
         )}
       </div>
 
